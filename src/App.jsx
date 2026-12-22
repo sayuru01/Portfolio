@@ -645,6 +645,46 @@ function App() {
   const [portraitFailed, setPortraitFailed] = useState(false);
   const [aboutPortraitFailed, setAboutPortraitFailed] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
+  const [isPageLoading, setIsPageLoading] = useState(true);
+  const [loadingProgress, setLoadingProgress] = useState(0);
+
+  useEffect(() => {
+    const startedAt = Date.now();
+    let progress = 0;
+    let finishTimer;
+    let hideTimer;
+    let loadListener;
+
+    const progressTimer = window.setInterval(() => {
+      progress = Math.min(progress + 2, 92);
+      setLoadingProgress(progress);
+    }, 40);
+
+    const finishLoading = async () => {
+      await document.fonts.ready;
+
+      const remaining = Math.max(0, 900 - (Date.now() - startedAt));
+      finishTimer = window.setTimeout(() => {
+        window.clearInterval(progressTimer);
+        setLoadingProgress(100);
+        hideTimer = window.setTimeout(() => setIsPageLoading(false), 320);
+      }, remaining);
+    };
+
+    if (document.readyState === 'complete') {
+      finishLoading();
+    } else {
+      loadListener = finishLoading;
+      window.addEventListener('load', loadListener, { once: true });
+    }
+
+    return () => {
+      window.clearInterval(progressTimer);
+      window.clearTimeout(finishTimer);
+      window.clearTimeout(hideTimer);
+      if (loadListener) window.removeEventListener('load', loadListener);
+    };
+  }, []);
 
   useEffect(() => {
     if (!selectedProject) return undefined;
@@ -715,6 +755,39 @@ function App() {
         event.currentTarget.style.setProperty('--pointer-opacity', '0')
       }
     >
+      <div
+        className={`network-loader${isPageLoading ? '' : ' network-loader--exit'}`}
+        role="status"
+        aria-live="polite"
+        aria-label={`Loading portfolio: ${loadingProgress}%`}
+        aria-hidden={!isPageLoading}
+      >
+        <div className="network-loader-content">
+          <div className="network-loader-visual" aria-hidden="true">
+            <span className="network-loader-ring" />
+            <svg viewBox="0 0 120 120">
+              <path d="M25 35 59 20l36 19-9 43-34 18-31-26 4-39Z" />
+              <path d="m25 35 27 39 34 8m9-43L52 74l-31 0m38-54-7 54 43-35" />
+              <circle cx="25" cy="35" r="4" />
+              <circle cx="59" cy="20" r="4" />
+              <circle cx="95" cy="39" r="4" />
+              <circle cx="86" cy="82" r="4" />
+              <circle cx="52" cy="100" r="4" />
+              <circle cx="21" cy="74" r="4" />
+              <circle className="network-loader-center" cx="52" cy="74" r="6" />
+            </svg>
+          </div>
+          <p className="network-loader-kicker">S.MALSHAN <span>/</span> NETWORK ENGINEER</p>
+          <h2>Building your connection</h2>
+          <div className="network-loader-progress" aria-hidden="true">
+            <span style={{ width: `${loadingProgress}%` }} />
+          </div>
+          <div className="network-loader-status">
+            <span>INITIALIZING NETWORK</span>
+            <strong>{loadingProgress}%</strong>
+          </div>
+        </div>
+      </div>
       <div className="ambient-glow" aria-hidden="true" />
       <svg
         className="network-backdrop"
