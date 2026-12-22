@@ -69,6 +69,64 @@ a {
   animation: ambient-drift 16s ease-in-out infinite alternate;
 }
 
+.network-backdrop {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  opacity: 0.48;
+  pointer-events: none;
+}
+
+.network-backdrop-links {
+  fill: none;
+  stroke: rgba(72, 143, 226, 0.42);
+  stroke-width: 1.2;
+  stroke-dasharray: 8 14;
+  animation: network-flow 42s linear infinite;
+}
+
+.network-backdrop-nodes {
+  fill: #67baff;
+  filter: drop-shadow(0 0 5px rgba(67, 143, 255, 0.8));
+}
+
+.network-backdrop-nodes circle {
+  opacity: 0.55;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: network-pulse 3.8s ease-in-out infinite;
+}
+
+.network-backdrop-nodes circle:nth-child(3n) {
+  animation-delay: -1.2s;
+}
+
+.network-backdrop-nodes circle:nth-child(3n + 1) {
+  animation-delay: -2.4s;
+}
+
+@keyframes network-flow {
+  to {
+    stroke-dashoffset: -120;
+  }
+}
+
+@keyframes network-pulse {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scale(0.75);
+  }
+
+  50% {
+    opacity: 0.9;
+    transform: scale(1.25);
+  }
+}
+
 .pointer-orb {
   position: absolute;
   z-index: 4;
@@ -130,7 +188,7 @@ a {
   position: relative;
   padding: 10px 0;
   color: #c1c5d1;
-  font-size: 12px;
+  font-size: 14px;
   transition: color 160ms ease;
 }
 
@@ -154,7 +212,7 @@ a {
   border: 1px solid rgba(81, 116, 255, 0.66);
   border-radius: 7px;
   color: #f7f8ff;
-  font-size: 11px;
+  font-size: 13px;
   transition: background 160ms ease, border-color 160ms ease;
 }
 
@@ -403,23 +461,27 @@ a {
   position: relative;
   z-index: 1;
   display: flex;
-  width: min(100%, 470px);
-  height: min(72vh, 570px);
+  width: min(100%, 400px);
+  height: min(72vh, 600px);
+  aspect-ratio: 2 / 3;
   align-items: flex-end;
   justify-content: center;
   overflow: hidden;
-  background: linear-gradient(180deg, transparent 70%, rgba(7, 10, 20, 0.56));
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 85%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 85%, transparent 100%);
+  border: 1px solid rgba(99, 174, 255, 0.56);
+  border-radius: 48% 48% 22px 22px;
+  background: linear-gradient(155deg, rgba(20, 35, 67, 0.96), rgba(8, 13, 27, 0.98));
+  box-shadow:
+    0 18px 48px rgba(0, 0, 0, 0.32),
+    0 0 0 7px rgba(78, 105, 227, 0.08),
+    0 0 34px rgba(54, 120, 255, 0.16);
 }
 
 .portrait-frame img {
+  display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center top;
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 80%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 80%, transparent 100%);
+  object-fit: contain;
+  object-position: center;
 }
 
 .portrait-fallback {
@@ -536,9 +598,8 @@ a {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center top;
-  mix-blend-mode: luminosity;
+  object-fit: contain;
+  object-position: center bottom;
 }
 
 .about-photo-fallback {
@@ -926,19 +987,14 @@ a {
   width: 100%;
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  background: #241d39;
+  background: #f7f8fb;
 }
 
 .project-preview img {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  transition: transform 280ms ease;
-}
-
-.project-card:hover .project-preview img {
-  transform: scale(1.035);
+  object-fit: contain;
 }
 
 .project-card-content {
@@ -1932,11 +1988,12 @@ html.motion-ready [data-reveal].is-visible {
   .nav-link {
     display: inline-block;
     flex: 0 0 auto;
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .talk-link {
     flex: 0 0 auto;
+    font-size: 12px;
   }
 
   .contact-footer {
@@ -1994,8 +2051,9 @@ html.motion-ready [data-reveal].is-visible {
   }
 
   .portrait-frame {
-    width: min(100%, 400px);
-    height: 410px;
+    width: min(100%, 370px);
+    height: auto;
+    aspect-ratio: 2 / 3;
   }
 
   .status-card {
@@ -2132,7 +2190,7 @@ html.motion-ready [data-reveal].is-visible {
   }
 
   .portrait-frame {
-    height: 370px;
+    width: min(100%, 290px);
   }
 
   .status-card {
@@ -2304,6 +2362,11 @@ html.motion-ready [data-reveal].is-visible {
   }
 
   .ambient-glow {
+    animation: none;
+  }
+
+  .network-backdrop-links,
+  .network-backdrop-nodes circle {
     animation: none;
   }
 

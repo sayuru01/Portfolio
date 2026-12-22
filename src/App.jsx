@@ -296,7 +296,7 @@ const projects = [
     accent: '#a177ff',
     category: 'Coffee Shop / Small Business',
     repo: null,
-    image: createProjectPreview('coffee'),
+    image: '/images/cofeeaahop.png',
     description:
       'Designed and deployed a complete, secure network infrastructure for a commercial coffee shop in Cisco Packet Tracer. Segregated Management (VLAN 10), POS (VLAN 20), Guest Wi-Fi (VLAN 30), and Switch Management (VLAN 99) using Router-on-a-Stick routing, centralized DHCP, Spanning-Tree PortFast, Extended ACLs to isolate guest Wi-Fi traffic, and encrypted SSHv2 remote management.',
     commands: [],
@@ -308,7 +308,7 @@ const projects = [
     accent: '#5c9dff',
     category: 'Enterprise / Security',
     repo: null,
-    image: createProjectPreview('enterprise'),
+    image: '/images/multivlan%206.png',
     description:
       'Upgraded a multi-department corporate network into an internet-ready enterprise environment. Isolated shared resources in a dedicated Server Room (VLAN 50 - 192.168.50.0/24), implemented Standard ACLs (access-list 10) to restrict Sales (VLAN 40) from accessing sensitive Finance (VLAN 20) servers, and configured NAT Overload (PAT) for external WAN internet translation.',
     commands: [],
@@ -320,7 +320,7 @@ const projects = [
     accent: '#54d4e5',
     category: 'Enterprise / VLANs & DHCP',
     repo: null,
-    image: createProjectPreview('corporate'),
+    image: '/images/multi%20vlan5.png',
     description:
       'Designed a two-tier enterprise switching and routing architecture connecting HR (VLAN 10), Finance (VLAN 20), IT (VLAN 30), and Sales (VLAN 40). Configured 802.1Q trunking across core and access switches, Router-on-a-Stick sub-interfaces, and automated router-based DHCP pools with static IP exclusions.',
     commands: [],
@@ -331,7 +331,7 @@ const projects = [
     accent: '#a78bfa',
     category: 'Routing / OSPF',
     repo: null,
-    image: createProjectPreview('ospf'),
+    image: '/images/ospf.png',
     description:
       'Engineered a fault-tolerant, triangular full-mesh three-router WAN topology using single-area OSPF (Area 0). Configured inverse wildcard masks, Serial DCE/DTE clock synchronization, and cost-based dynamic path selection to ensure rapid network convergence and equal-cost load balancing across three distinct LAN segments.',
     commands: [],
@@ -342,7 +342,7 @@ const projects = [
     accent: '#48d7c6',
     category: 'Routing / Branch WAN',
     repo: null,
-    image: createProjectPreview('eigrp'),
+    image: '/images/eigrp.png',
     description:
       'Built a dual-branch enterprise network connecting a Branch Office (192.168.1.0/24) and a Main Server Hub (192.168.2.0/24) via Cisco 2811 routers using EIGRP (AS 1). Established dynamic neighbor adjacencies, rapid route convergence, and seamless end-to-end communication between client workstations and enterprise servers.',
     commands: [],
@@ -353,7 +353,7 @@ const projects = [
     accent: '#63b8ff',
     category: 'Routing / Static WAN & DHCP',
     repo: 'https://github.com/sayuru01/Cisco-Packet-Tracer-DHCP-Routing',
-    image: createProjectPreview('branch'),
+    image: '/images/lab%201.png',
     description:
       'Configured a multi-branch network connecting regional offices (Colombo, Kandy, and Badulla) over /30 Serial WAN links using manual ip route tables and HWIC-2T modules. Implemented router-based DHCP pools with IP address exclusions (.1 - .99) to reserve static addresses for network infrastructure.',
     commands: [],
@@ -716,6 +716,45 @@ function App() {
       }
     >
       <div className="ambient-glow" aria-hidden="true" />
+      <svg
+        className="network-backdrop"
+        viewBox="0 0 1440 900"
+        preserveAspectRatio="xMidYMid slice"
+        aria-hidden="true"
+      >
+        <g className="network-backdrop-links">
+          <path d="M-40 185 115 105 275 205 445 120 615 215 785 125 955 215 1125 115 1300 205 1480 115" />
+          <path d="M-30 445 125 345 285 455 455 355 625 465 795 355 965 455 1135 345 1305 455 1480 355" />
+          <path d="M-45 710 115 600 285 715 455 610 625 720 795 605 965 710 1135 605 1305 715 1485 600" />
+          <path d="M115 105 125 345 115 600M275 205 285 455 285 715M445 120 455 355 455 610M615 215 625 465 625 720M785 125 795 355 795 605M955 215 965 455 965 710M1125 115 1135 345 1135 605M1300 205 1305 455 1305 715" />
+        </g>
+        <g className="network-backdrop-nodes">
+          <circle cx="115" cy="105" r="3" />
+          <circle cx="275" cy="205" r="3" />
+          <circle cx="445" cy="120" r="3" />
+          <circle cx="615" cy="215" r="3" />
+          <circle cx="785" cy="125" r="3" />
+          <circle cx="955" cy="215" r="3" />
+          <circle cx="1125" cy="115" r="3" />
+          <circle cx="1300" cy="205" r="3" />
+          <circle cx="125" cy="345" r="3" />
+          <circle cx="285" cy="455" r="3" />
+          <circle cx="455" cy="355" r="3" />
+          <circle cx="625" cy="465" r="3" />
+          <circle cx="795" cy="355" r="3" />
+          <circle cx="965" cy="455" r="3" />
+          <circle cx="1135" cy="345" r="3" />
+          <circle cx="1305" cy="455" r="3" />
+          <circle cx="115" cy="600" r="3" />
+          <circle cx="285" cy="715" r="3" />
+          <circle cx="455" cy="610" r="3" />
+          <circle cx="625" cy="720" r="3" />
+          <circle cx="795" cy="605" r="3" />
+          <circle cx="965" cy="710" r="3" />
+          <circle cx="1135" cy="605" r="3" />
+          <circle cx="1305" cy="715" r="3" />
+        </g>
+      </svg>
       <div className="pointer-orb" aria-hidden="true" />
 
       <header className="site-header">
@@ -799,7 +838,7 @@ function App() {
               </div>
             ) : (
               <img
-                src="/profile.png"
+                src="/images/sayuru1-cutout.png"
                 alt="Portrait of Sayuru"
                 onError={() => setPortraitFailed(true)}
               />
@@ -824,7 +863,7 @@ function App() {
               </div>
             ) : (
               <img
-                src="/images/sayuru.jpg"
+                src="/images/sayuru1-cutout.png"
                 alt="K.K. Sayuru Malshan"
                 onError={() => setAboutPortraitFailed(true)}
               />
