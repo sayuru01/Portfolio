@@ -2,18 +2,12 @@ import { useEffect, useState } from 'react';
 import {
   Award,
   ExternalLink,
-  Cable,
   Mail,
   MapPin,
-  Network,
-  Router,
   Send,
-  ServerCog,
-  ShieldCheck,
   Terminal,
   Trophy,
   UsersRound,
-  Workflow,
   X,
 } from 'lucide-react';
 import {
@@ -29,45 +23,45 @@ const navItems = ['Home', 'About', 'Projects', 'Skills', 'Labs', 'Contact'];
 
 const technicalSkills = [
   {
-    title: 'Domain 1.0: Network Fundamentals',
+    title: '1.0: Network Fundamentals',
     description:
       'IPv4 subnetting (FLSM & VLSM), IPv6 addressing (Global Unicast, Link-Local, EUI-64), OSI 7-layer model, TCP/UDP, ARP, ICMP, PC hardware diagnostics, and UTP/Fiber media handling.',
-    Icon: Network,
+    logo: siCisco,
     accent: '#48c4f0',
   },
   {
-    title: 'Domain 2.0: Network Access',
+    title: '2.0: Network Access',
     description:
       'VLANs (Data/Voice), 802.1Q trunking, STP (Rapid PVST+), EtherChannel (LACP), CDP/LLDP, and switch port security with Sticky MAC.',
-    Icon: Cable,
+    logo: siCisco,
     accent: '#54d5c1',
   },
   {
-    title: 'Domain 3.0: IP Connectivity',
+    title: '3.0: IP Connectivity',
     description:
       'Inter-VLAN routing (Router-on-a-Stick & L3 SVI), static, default & floating routes, and single-area OSPFv2 (adjacencies, DR/BDR).',
-    Icon: Router,
+    logo: siCisco,
     accent: '#9aa5ff',
   },
   {
-    title: 'Domain 4.0: IP Services',
+    title: '4.0: IP Services',
     description:
       'Static/Dynamic NAT & PAT (Overload), DHCP server & relay agent, DNS, NTP, SNMP, Syslog, SSH remote management, and Linux & Windows Server basics.',
-    Icon: ServerCog,
+    logo: siCisco,
     accent: '#ffb36b',
   },
   {
-    title: 'Domain 5.0: Security Fundamentals',
+    title: '5.0: Security Fundamentals',
     description:
       'Standard & Extended ACLs, switch port security (Sticky MAC), DHCP Snooping, and Dynamic ARP Inspection (DAI).',
-    Icon: ShieldCheck,
+    logo: siCisco,
     accent: '#c18bff',
   },
   {
-    title: 'Domain 6.0: Automation & Programmability',
+    title: '6.0: Automation & Programmability',
     description:
       'Mininet, Open vSwitch (OVS), Ryu SDN Controller, OpenFlow 1.3, Python Network Sockets, REST APIs & JSON.',
-    Icon: Workflow,
+    logo: siPython,
     accent: '#f08c62',
   },
 ];
@@ -85,8 +79,8 @@ const toolchain = [
 const contactDetails = [
   {
     title: 'Email Address',
-    value: 'sayurumalshanks@gmail.com',
-    href: 'mailto:sayurumalshanks@gmail.com',
+    value: 'sayurumalshankks@gmail.com',
+    href: 'mailto:sayurumalshankks@gmail.com',
     Icon: Mail,
     tone: 'violet',
   },
@@ -99,8 +93,8 @@ const contactDetails = [
   },
   {
     title: 'LinkedIn Profile',
-    value: 'linkedin.com/in/sayurumalshan',
-    href: 'https://www.linkedin.com/in/sayurumalshan',
+    value: 'linkedin.com/in/sayuru-malshan',
+    href: 'https://www.linkedin.com/in/sayuru-malshan',
     Icon: LinkedInMark,
     tone: 'blue',
   },
@@ -301,7 +295,7 @@ const projects = [
       'Cisco Packet Tracer / VLANs / Extended ACL / SSHv2 / DHCP / PortFast / Router-on-a-Stick',
     accent: '#a177ff',
     category: 'Coffee Shop / Small Business',
-    repo: 'https://github.com',
+    repo: null,
     image: createProjectPreview('coffee'),
     description:
       'Designed and deployed a complete, secure network infrastructure for a commercial coffee shop in Cisco Packet Tracer. Segregated Management (VLAN 10), POS (VLAN 20), Guest Wi-Fi (VLAN 30), and Switch Management (VLAN 99) using Router-on-a-Stick routing, centralized DHCP, Spanning-Tree PortFast, Extended ACLs to isolate guest Wi-Fi traffic, and encrypted SSHv2 remote management.',
@@ -313,7 +307,7 @@ const projects = [
       'Standard ACL / NAT Overload (PAT) / VLAN 50 / Network Security / Cisco 2911',
     accent: '#5c9dff',
     category: 'Enterprise / Security',
-    repo: 'https://github.com',
+    repo: null,
     image: createProjectPreview('enterprise'),
     description:
       'Upgraded a multi-department corporate network into an internet-ready enterprise environment. Isolated shared resources in a dedicated Server Room (VLAN 50 - 192.168.50.0/24), implemented Standard ACLs (access-list 10) to restrict Sales (VLAN 40) from accessing sensitive Finance (VLAN 20) servers, and configured NAT Overload (PAT) for external WAN internet translation.',
@@ -325,7 +319,7 @@ const projects = [
       'VLANs / 802.1Q Trunking / Inter-VLAN Routing / DHCP Server / CCNA',
     accent: '#54d4e5',
     category: 'Enterprise / VLANs & DHCP',
-    repo: 'https://github.com',
+    repo: null,
     image: createProjectPreview('corporate'),
     description:
       'Designed a two-tier enterprise switching and routing architecture connecting HR (VLAN 10), Finance (VLAN 20), IT (VLAN 30), and Sales (VLAN 40). Configured 802.1Q trunking across core and access switches, Router-on-a-Stick sub-interfaces, and automated router-based DHCP pools with static IP exclusions.',
@@ -336,7 +330,7 @@ const projects = [
     stack: 'OSPF / Dynamic Routing / WAN Serial / Load Balancing / Full-Mesh',
     accent: '#a78bfa',
     category: 'Routing / OSPF',
-    repo: 'https://github.com',
+    repo: null,
     image: createProjectPreview('ospf'),
     description:
       'Engineered a fault-tolerant, triangular full-mesh three-router WAN topology using single-area OSPF (Area 0). Configured inverse wildcard masks, Serial DCE/DTE clock synchronization, and cost-based dynamic path selection to ensure rapid network convergence and equal-cost load balancing across three distinct LAN segments.',
@@ -347,7 +341,7 @@ const projects = [
     stack: 'EIGRP / Cisco 2811 / Dynamic Routing / Subnetting',
     accent: '#48d7c6',
     category: 'Routing / Branch WAN',
-    repo: 'https://github.com',
+    repo: null,
     image: createProjectPreview('eigrp'),
     description:
       'Built a dual-branch enterprise network connecting a Branch Office (192.168.1.0/24) and a Main Server Hub (192.168.2.0/24) via Cisco 2811 routers using EIGRP (AS 1). Established dynamic neighbor adjacencies, rapid route convergence, and seamless end-to-end communication between client workstations and enterprise servers.',
@@ -372,30 +366,35 @@ const certifications = [
     issuer: 'Microsoft Corporation',
     detail: 'Credential ID: 1249-5473',
     brand: 'microsoft',
+    credentialUrl: 'https://learn.microsoft.com/en-us/credentials/certifications/azure-fundamentals/',
   },
   {
     title: 'Aviatrix Certified Engineer – Multicloud Network Associate (ACE)',
     issuer: 'Aviatrix, Inc.',
     detail: 'ACE ID: 2025-30366 · Valid Through: 2028',
     brand: 'aviatrix',
+    credentialUrl: 'https://ace.aviatrix.com/',
   },
   {
     title: 'Cisco Networking Academy – CyberOps Associate',
     issuer: 'Cisco Networking Academy',
     detail: 'Verified Course Completion Badge',
     brand: 'cisco',
+    credentialUrl: 'https://www.netacad.com/trainings/cyberops-associate',
   },
   {
     title: 'Cisco Networking Academy – Junior Cybersecurity Analyst',
     issuer: 'Cisco Networking Academy',
     detail: 'Career Path Exam Credential',
     brand: 'cisco',
+    credentialUrl: 'https://www.netacad.com/career-paths/cybersecurity',
   },
   {
     title: 'Python for Beginners',
     issuer: 'Center for Open and Distance Learning (CODL), University of Moratuwa',
     detail: 'Verified course credential',
     brand: 'moratuwa',
+    credentialUrl: 'https://open.uom.lk/lms/course/info.php?id=15',
   },
 ];
 
@@ -404,35 +403,30 @@ const diplomas = [
     title: 'B.Sc. (Hons) in Information Technology',
     provider: 'Uva Wellassa University of Sri Lanka',
     detail: "Dean's List (Semester 1) · Network & Systems Infrastructure Track",
-    category: 'Undergraduate Degree',
     brand: 'uwu',
   },
   {
     title: 'Diploma in Computer Hardware & Networking',
     provider: 'Sri Lanka Vocational Training Authority (SLVTC / VTA)',
     detail: 'PC diagnostics, network cabling, routing, and switching infrastructure',
-    category: 'Vocational Diploma',
     brand: 'vta',
   },
   {
     title: 'Diploma in Information Technology',
     provider: 'University of Colombo',
     detail: 'Information systems, computer networks, systems administration, and programming',
-    category: 'Professional Diploma',
     brand: 'colombo',
   },
   {
     title: 'Diploma in Information Technology',
     provider: 'Pearson (UK)',
     detail: 'Applied computing, IT frameworks, and international systems standards',
-    category: 'Diploma',
     brand: 'pearson',
   },
   {
     title: 'Diploma in English',
     provider: 'Pearson (UK)',
     detail: 'Advanced language proficiency, professional communication, and business English',
-    category: 'Language Credential',
     brand: 'pearson',
   },
 ];
@@ -615,13 +609,14 @@ function handleContactSubmit(event) {
   event.preventDefault();
 
   const formData = new FormData(event.currentTarget);
-  const name = encodeURIComponent(formData.get('name') || '');
-  const email = encodeURIComponent(formData.get('email') || '');
-  const subject = encodeURIComponent(formData.get('subject') || 'Portfolio contact');
-  const message = encodeURIComponent(formData.get('message') || '');
-  const body = `Name: ${name}%0D%0AEmail: ${email}%0D%0A%0D%0A${message}`;
+  const name = formData.get('name')?.toString().trim() || '';
+  const email = formData.get('email')?.toString().trim() || '';
+  const subject = formData.get('subject')?.toString().trim() || 'Portfolio contact';
+  const message = formData.get('message')?.toString().trim() || '';
+  const body = `Name: ${name}\r\nEmail: ${email}\r\n\r\n${message}`;
+  const mailto = `mailto:sayurumalshankks@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
-  window.location.href = `mailto:sayurumalshanks@gmail.com?subject=${subject}&body=${body}`;
+  window.location.assign(mailto);
 }
 
 function GithubMark() {
@@ -649,7 +644,6 @@ function LinkedInMark() {
 function App() {
   const [portraitFailed, setPortraitFailed] = useState(false);
   const [aboutPortraitFailed, setAboutPortraitFailed] = useState(false);
-  const [showAllProjects, setShowAllProjects] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
 
   useEffect(() => {
@@ -698,15 +692,37 @@ function App() {
     });
 
     return () => observer.disconnect();
-  }, [showAllProjects]);
+  }, []);
 
   return (
-    <main className="page-shell">
+    <main
+      className="page-shell"
+      onPointerMove={(event) => {
+        if (event.pointerType !== 'mouse') return;
+
+        const bounds = event.currentTarget.getBoundingClientRect();
+        event.currentTarget.style.setProperty(
+          '--pointer-x',
+          `${event.clientX - bounds.left}px`,
+        );
+        event.currentTarget.style.setProperty(
+          '--pointer-y',
+          `${event.clientY - bounds.top}px`,
+        );
+        event.currentTarget.style.setProperty('--pointer-opacity', '1');
+      }}
+      onPointerLeave={(event) =>
+        event.currentTarget.style.setProperty('--pointer-opacity', '0')
+      }
+    >
       <div className="ambient-glow" aria-hidden="true" />
+      <div className="pointer-orb" aria-hidden="true" />
 
       <header className="site-header">
-        <a className="brand-mark" href="#home" aria-label="Sayuru home">
-          S<span>.</span>
+        <a className="brand-mark" href="#home" aria-label="Sayuru Malshan home">
+          <span className="brand-typing" aria-hidden="true">
+            S<span>.</span>Malshan
+          </span>
         </a>
 
         <nav className="main-nav" aria-label="Main navigation">
@@ -728,12 +744,15 @@ function App() {
       <section className="hero-section" id="home" data-reveal>
         <div className="hero-copy">
           <p className="eyebrow">Hi, I&apos;m</p>
-          <h1>Sayuru</h1>
-          <p className="role-title">Network Engineer</p>
+          <h1>
+            <span className="hero-name">Sayuru Malshan</span>
+          </h1>
+          <p className="role-title">Aspiring Network Engineer</p>
           <p className="hero-bio">
-            BSc in IT graduate focused on enterprise routing, switching, and
-            network security. Passionate about building reliable topologies and
-            solving real-world connectivity issues.
+            IT undergraduate at Uva Wellassa University focused on enterprise
+            routing, switching, and network infrastructure. Passionate about
+            building reliable topologies and solving hands on connectivity
+            challenges.
           </p>
 
           <div className="hero-actions">
@@ -756,13 +775,13 @@ function App() {
             </SocialIcon>
             <SocialIcon
               label="LinkedIn"
-              href="https://www.linkedin.com/in/sayurumalshan"
+              href="https://www.linkedin.com/in/sayuru-malshan"
             >
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M6.5 8.5H3.7v11h2.8v-11ZM5.1 3.3a1.63 1.63 0 1 0 0 3.26 1.63 1.63 0 0 0 0-3.26ZM20.3 13.2c0-3.3-1.76-4.84-4.1-4.84a3.55 3.55 0 0 0-3.2 1.76V8.5h-2.8v11H13v-5.45c0-1.44.27-2.84 2.06-2.84 1.76 0 1.78 1.65 1.78 2.93v5.36h2.8l.66-6.3Z" />
               </svg>
             </SocialIcon>
-            <SocialIcon label="Email" href="mailto:sayurumalshanks@gmail.com">
+            <SocialIcon label="Email" href="mailto:sayurumalshankks@gmail.com">
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <rect x="3.5" y="5.5" width="17" height="13" rx="2.2" />
                 <path d="m4.5 7 7.5 5.8L19.5 7" />
@@ -831,37 +850,35 @@ function App() {
               Network Infrastructure
             </span>
           </h2>
-          <p className="about-description">
-            I&apos;m K.K. Sayuru Malshan, an IT undergraduate at Uva Wellassa
-            University (Dean&apos;s List, Semester 1) with diplomas in Computer
-            Hardware &amp; Networking (SLVTC / VTA) and IT (UCSC &amp; Pearson
-            UK). I focus on IPv4/IPv6 subnetting (VLSM), VLANs and 802.1Q
-            trunking, OSPFv2, DHCP/DNS/NAT, ACLs, and testing topologies in
-            Packet Tracer, GNS3, and Wireshark.
-          </p>
-
-          <div className="about-stats">
-            <article className="about-stat-card" data-reveal>
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="m12 3 2.7 1.5 3.1.4.4 3.1 1.5 2.7-1.5 2.7-.4 3.1-3.1.4L12 21l-2.7-1.5-3.1-.4-.4-3.1-1.5-2.7 1.5-2.7.4-3.1 3.1-.4L12 3Z" />
-                <path d="m9 12 2 2 4-4" />
-              </svg>
-              <strong>11</strong>
-              <span>Verified Badges</span>
-            </article>
-            <article className="about-stat-card" data-reveal>
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H20v17H7.5A2.5 2.5 0 0 0 5 21.5v-17Z" />
-                <path d="M5 18.5A2.5 2.5 0 0 1 7.5 16H20M9 6h7M9 9h7" />
-              </svg>
-              <strong>4</strong>
-              <span>Diplomas Completed</span>
-            </article>
+          <div className="about-description">
+            <p>
+              I am an Information Technology undergraduate at Uva Wellassa
+              University of Sri Lanka with a dedicated focus on computer
+              networking, systems administration, and cloud infrastructure. My
+              journey into tech started with hands-on computer hardware
+              engineering and network cabling, which built a solid foundation
+              for understanding how networks operate from the ground up.
+            </p>
+            <p>
+              Rather than pursuing software development, I have focused my
+              efforts on core enterprise networking aligned with Cisco
+              standards. My practical learning centers around configuring
+              routing protocols, designing segmented VLANs, mastering
+              IPv4/IPv6 subnetting, and analyzing traffic using Cisco Packet
+              Tracer and Wireshark. This foundation is further strengthened by
+              vendor credentials in Microsoft Azure and multi-cloud networking.
+            </p>
+            <p>
+              Beyond technical configurations, I actively lead university tech
+              initiatives. Having served as a Project Chair for major campus
+              hackathons and an Executive Committee member in IEEE student
+              chapters, I bring strong collaboration, disciplined
+              troubleshooting, and team leadership to any engineering
+              environment. I am currently seeking an internship to apply my
+              skills to real-world network operations.
+            </p>
           </div>
 
-          <a className="about-cta" href="#contact">
-            Hire Me <span aria-hidden="true">→</span>
-          </a>
         </div>
       </section>
 
@@ -877,15 +894,17 @@ function App() {
         </header>
 
         <div className="skills-grid">
-          {technicalSkills.map(({ title, description, Icon, accent }) => (
+          {technicalSkills.map(({ title, description, logo, accent }) => (
             <article
               className="skill-card"
               key={title}
               data-reveal
               style={{ '--skill-accent': accent }}
             >
-              <div className="skill-icon">
-                <Icon aria-hidden="true" strokeWidth={1.7} />
+              <div className="skill-brand">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d={logo.path} fill={`#${logo.hex}`} />
+                </svg>
               </div>
               <h3>{title}</h3>
               <p>{description}</p>
@@ -916,23 +935,16 @@ function App() {
 
       <section className="projects-section" id="projects">
         <div className="projects-header" data-reveal>
-          <p className="projects-label">FEATURED PROJECTS</p>
-          <button
-            className="projects-view-all"
-            type="button"
-            aria-expanded={showAllProjects}
-            onClick={() => setShowAllProjects((expanded) => !expanded)}
-          >
-            View All Projects <span aria-hidden="true">→</span>
-          </button>
+          <h2 className="projects-heading">
+            <span>Featured </span>
+            <span className="projects-heading-gradient">Projects</span>
+          </h2>
         </div>
 
         <div className="projects-grid" id="labs">
-          {projects
-            .slice(0, showAllProjects ? projects.length : 3)
-            .map((project, index) => (
+          {projects.map((project) => (
               <article
-                className={`project-card${index === 3 ? ' project-card-enter' : ''}`}
+                className="project-card"
                 key={project.title}
                 data-reveal
                 style={{ '--project-accent': project.accent }}
@@ -989,7 +1001,6 @@ function App() {
 
       <section className="credentials-section" id="credentials">
         <header className="credentials-heading" data-reveal>
-          <p className="credentials-kicker">SECTION 5 · VERIFIED QUALIFICATIONS</p>
           <h2>
             Professional Certifications{' '}
             <span>&amp; Academic Credentials</span>
@@ -1020,10 +1031,16 @@ function App() {
                       <span aria-hidden="true"> · </span>
                       {certification.detail}
                     </p>
-                    <span className="credential-verified">
-                      <span aria-hidden="true" />
-                      VERIFIED
-                    </span>
+                    <a
+                      className="credential-link"
+                      href={certification.credentialUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`See ${certification.title} credential information at ${certification.issuer} (opens in a new tab)`}
+                    >
+                      See Credentials
+                      <ExternalLink aria-hidden="true" />
+                    </a>
                   </div>
                 </article>
               ))}
@@ -1046,7 +1063,6 @@ function App() {
                     <h4>{diploma.title}</h4>
                     <p className="credential-provider">{diploma.provider}</p>
                     <p className="credential-detail">{diploma.detail}</p>
-                    <span className="credential-category">{diploma.category}</span>
                   </div>
                 </article>
               ))}
@@ -1061,7 +1077,6 @@ function App() {
         aria-labelledby="leadership-title"
       >
         <header className="leadership-heading" data-reveal>
-          <p className="leadership-kicker">SECTION 6 · LEADERSHIP &amp; COMMUNITY</p>
           <h2 id="leadership-title">
             Leadership, <span>Directorship &amp; Extracurriculars</span>
           </h2>
@@ -1098,10 +1113,14 @@ function App() {
         </div>
       </section>
 
-      <footer className="contact-footer" id="contact">
+      <footer
+        className="contact-footer"
+        id="contact"
+        aria-labelledby="contact-title"
+      >
         <div className="contact-footer-inner">
           <header className="contact-heading" data-reveal>
-            <h2>
+            <h2 id="contact-title">
               Let&apos;s Build <span>&amp; Connect</span>
             </h2>
             <p>
@@ -1191,6 +1210,9 @@ function App() {
                 <Send aria-hidden="true" />
                 Send Message
               </button>
+              <p className="contact-form-note">
+                Your email app will open with your message ready to send.
+              </p>
             </form>
           </div>
         </div>
