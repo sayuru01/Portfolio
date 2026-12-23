@@ -93,7 +93,7 @@ a {
   position: relative;
   z-index: 1;
   display: grid;
-  width: min(100%, 340px);
+  width: min(100%, 560px);
   justify-items: center;
   text-align: center;
 }
@@ -101,8 +101,9 @@ a {
 .network-loader-visual {
   position: relative;
   display: grid;
-  width: 146px;
-  height: 146px;
+  width: min(82vw, 720px);
+  min-width: 220px;
+  aspect-ratio: 1;
   place-items: center;
   margin-bottom: 30px;
 }
@@ -136,8 +137,8 @@ a {
 }
 
 .network-loader-visual svg {
-  width: 102px;
-  height: 102px;
+  width: 72%;
+  height: 72%;
   overflow: visible;
   fill: #71cfff;
   filter: drop-shadow(0 0 6px rgba(67, 158, 255, 0.55));
@@ -342,7 +343,9 @@ a {
   overflow: hidden;
   border-right: 2px solid #7654ff;
   white-space: nowrap;
-  animation: brand-type 1.35s steps(9, end) forwards, brand-caret 700ms steps(1) 3;
+  animation:
+    brand-type 10s steps(9, end) 350ms infinite,
+    brand-caret 850ms steps(1) 350ms infinite;
 }
 
 .brand-typing span {
@@ -352,14 +355,15 @@ a {
 .main-nav {
   display: flex;
   align-items: center;
-  gap: clamp(18px, 2.5vw, 34px);
+  gap: clamp(20px, 2.6vw, 36px);
 }
 
 .nav-link {
   position: relative;
   padding: 10px 0;
   color: #c1c5d1;
-  font-size: 14px;
+  font-size: 15px;
+  font-weight: 500;
   transition: color 160ms ease;
 }
 
@@ -379,11 +383,11 @@ a {
 }
 
 .talk-link {
-  padding: 9px 16px;
+  padding: 10px 18px;
   border: 1px solid rgba(81, 116, 255, 0.66);
   border-radius: 7px;
   color: #f7f8ff;
-  font-size: 13px;
+  font-size: 14px;
   transition: background 160ms ease, border-color 160ms ease;
 }
 
@@ -393,6 +397,8 @@ a {
 }
 
 .hero-section {
+  position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
   align-items: center;
@@ -400,6 +406,19 @@ a {
   min-height: calc(100vh - 82px);
   margin: 0 auto;
   padding: 10px 0 42px;
+}
+
+.hero-section::before {
+  position: absolute;
+  z-index: 0;
+  top: 4%;
+  right: -4%;
+  width: 62%;
+  height: 91%;
+  background: url('/images/network-server-bg.svg') center / contain no-repeat;
+  content: '';
+  opacity: 0.19;
+  pointer-events: none;
 }
 
 .hero-copy {
@@ -430,8 +449,8 @@ a {
   border-right: 2px solid #64baff;
   clip-path: inset(0 100% 0 0);
   animation:
-    hero-name-type 1.8s steps(14, end) 250ms forwards,
-    brand-caret 700ms steps(1) 3;
+    hero-name-type 10s steps(14, end) 350ms infinite,
+    brand-caret 850ms steps(1) 350ms infinite;
 }
 
 .role-title {
@@ -451,8 +470,18 @@ a {
 }
 
 @keyframes brand-type {
-  to {
+  0%,
+  3% {
+    width: 0;
+  }
+
+  45%,
+  94% {
     width: 9ch;
+  }
+
+  to {
+    width: 0;
   }
 }
 
@@ -476,8 +505,18 @@ a {
 }
 
 @keyframes hero-name-type {
-  to {
+  0%,
+  3% {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  45%,
+  94% {
     clip-path: inset(0);
+  }
+
+  to {
+    clip-path: inset(0 100% 0 0);
   }
 }
 
@@ -597,6 +636,7 @@ a {
 
 .hero-visual {
   position: relative;
+  z-index: 1;
   display: flex;
   min-height: min(650px, calc(100vh - 100px));
   align-items: flex-end;
@@ -626,6 +666,22 @@ a {
   border-radius: inherit;
   clip-path: inset(44% 0 0 0);
   content: '';
+}
+
+.portrait-halo::after {
+  position: absolute;
+  inset: -17px;
+  border: 1px dashed rgba(112, 145, 255, 0.22);
+  border-radius: inherit;
+  background: radial-gradient(circle at 50% 0, #62d2ff 0 2px, transparent 3px);
+  content: '';
+  animation: portrait-orbit 24s linear infinite;
+}
+
+@keyframes portrait-orbit {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .portrait-frame {
@@ -676,52 +732,6 @@ a {
   font-family: 'Manrope', sans-serif;
   font-size: 42px;
   font-weight: 800;
-}
-
-.status-card {
-  position: absolute;
-  z-index: 2;
-  right: 1%;
-  bottom: 18%;
-  display: flex;
-  width: 205px;
-  min-height: 76px;
-  align-items: flex-start;
-  gap: 10px;
-  padding: 13px 14px;
-  border: 1px solid rgba(116, 125, 162, 0.3);
-  border-radius: 9px;
-  background: rgba(10, 14, 28, 0.88);
-  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.26);
-  backdrop-filter: blur(12px);
-}
-
-.status-dot {
-  width: 7px;
-  height: 7px;
-  flex: 0 0 auto;
-  margin-top: 3px;
-  border-radius: 50%;
-  background: #25dc91;
-  box-shadow: 0 0 10px rgba(37, 220, 145, 0.68);
-}
-
-.status-title,
-.status-subtitle {
-  margin: 0;
-}
-
-.status-title {
-  color: #f1f3fb;
-  font-size: 11px;
-  font-weight: 600;
-}
-
-.status-subtitle {
-  margin-top: 5px;
-  color: #9fa6b9;
-  font-size: 10px;
-  line-height: 1.45;
 }
 
 .about-section {
@@ -1493,12 +1503,16 @@ a {
 
 .credentials-columns {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 24px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 20px;
 }
 
 .credential-column {
   min-width: 0;
+}
+
+.credential-column--education {
+  grid-column: 1 / -1;
 }
 
 .credential-column > h3 {
@@ -1512,14 +1526,6 @@ a {
 .credential-list {
   display: grid;
   gap: 8px;
-}
-
-.credential-subheading {
-  margin: 18px 0 10px;
-  color: #dce7f8;
-  font-family: 'Manrope', sans-serif;
-  font-size: 13px;
-  font-weight: 700;
 }
 
 .credential-entry {
@@ -1575,6 +1581,10 @@ a {
   place-items: center;
 }
 
+.huawei-logo [hidden] {
+  display: none;
+}
+
 .huawei-logo img,
 .huawei-logo svg {
   display: block;
@@ -1586,11 +1596,6 @@ a {
 .credential-logo-nenasala {
   border-color: rgba(194, 112, 82, 0.32);
   background: rgba(58, 31, 31, 0.22);
-}
-
-.credential-logo-nenasala svg {
-  width: 29px;
-  height: 29px;
 }
 
 .credential-logo-aviatrix img {
@@ -2149,10 +2154,10 @@ a.contact-card:hover {
 
 html.motion-ready [data-reveal]:not(.is-visible) {
   opacity: 0;
-  transform: translateY(20px);
+  transform: translateY(16px);
   transition:
-    opacity 650ms cubic-bezier(0.2, 0.7, 0.2, 1),
-    transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    opacity 700ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 700ms cubic-bezier(0.22, 0.61, 0.36, 1);
   transition-delay: var(--reveal-delay, 0ms);
 }
 
@@ -2190,12 +2195,13 @@ html.motion-ready [data-reveal].is-visible {
   .nav-link {
     display: inline-block;
     flex: 0 0 auto;
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .talk-link {
     flex: 0 0 auto;
-    font-size: 12px;
+    padding: 8px 14px;
+    font-size: 13px;
   }
 
   .contact-footer {
@@ -2223,6 +2229,14 @@ html.motion-ready [data-reveal].is-visible {
     grid-template-columns: 1fr;
     min-height: auto;
     padding: 35px 0 28px;
+  }
+
+  .hero-section::before {
+    top: 34%;
+    right: -14%;
+    width: 112%;
+    height: 64%;
+    opacity: 0.13;
   }
 
   .hero-copy {
@@ -2256,11 +2270,6 @@ html.motion-ready [data-reveal].is-visible {
     width: min(100%, 370px);
     height: auto;
     aspect-ratio: 2 / 3;
-  }
-
-  .status-card {
-    right: max(0px, calc((100% - 400px) / 2));
-    bottom: 15%;
   }
 
   .ambient-glow {
@@ -2393,11 +2402,6 @@ html.motion-ready [data-reveal].is-visible {
 
   .portrait-frame {
     width: min(100%, 290px);
-  }
-
-  .status-card {
-    right: 0;
-    bottom: 12%;
   }
 
   .about-section {
@@ -2571,7 +2575,8 @@ html.motion-ready [data-reveal].is-visible {
   .network-backdrop-nodes circle,
   .network-loader-ring,
   .network-loader-visual path,
-  .network-loader-visual circle {
+  .network-loader-visual circle,
+  .portrait-halo::after {
     animation: none;
   }
 

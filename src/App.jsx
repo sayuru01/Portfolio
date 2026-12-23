@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import {
   Award,
+  Download,
   ExternalLink,
   Mail,
   MapPin,
@@ -13,6 +14,7 @@ import {
 import {
   siCisco,
   siGit,
+  siHuawei,
   siPearson,
   siPython,
   siWireshark,
@@ -456,6 +458,13 @@ const courseCertificates = [
       'https://open.uom.lk/lms/mod/customcert/verify_certificate.php?code=0EoNJ2cpa6&qrcode=1',
   },
   {
+    title: 'Cybersecurity Essentials',
+    issuer: 'Cisco Networking Academy (offered by University of Moratuwa)',
+    detail: 'Cert ID: 986d56d2-b60a-41ae-a7cb-92d170b8567b',
+    brand: 'cisco',
+    credentialUrl: '/certificates/cisco-cybersecurity-essentials.png',
+  },
+  {
     title: 'HCIA-5G Course Certificate',
     issuer: 'Huawei Talent Online',
     detail: 'Course assessment completion',
@@ -555,6 +564,7 @@ const credentialLogoAssets = {
   aviatrix: '/images/credentials/aviatrix-mark.svg',
   colombo: '/images/credentials/colombo.png',
   moratuwa: '/images/credentials/uom-mark.png',
+  nenasala: '/images/credentials/nenasala-logo.png',
   uwu: '/images/credentials/uwu.jpg',
   vta: '/images/credentials/vta.jpg',
 };
@@ -587,35 +597,10 @@ function CredentialLogo({ brand }) {
             event.currentTarget.nextElementSibling?.removeAttribute('hidden');
           }}
         />
-        <svg viewBox="0 0 32 32" aria-hidden="true" hidden>
-          <path
-            fill="#ef4444"
-            d="M15.9 17.1c-2.1-3.1-5.8-8.5-8-11.2-.8-1-2.1-.7-2.5.5-.8 2.5-.8 5.2.2 7.7.9 2.4 2.6 4.1 5 5.1 1.7.7 3.5.6 5.3-.1Zm.2 0c2.1-3.1 5.8-8.5 8-11.2.8-1 2.1-.7 2.5.5.8 2.5.8 5.2-.2 7.7-.9 2.4-2.6 4.1-5 5.1-1.7.7-3.5.6-5.3-.1Zm-1.2-.8c-.5-3.8-1.3-10-1.8-13.2-.2-1.2-1.4-1.7-2.4-.8-2 1.7-3.4 4-3.9 6.6-.5 2.5.1 4.9 1.6 7 1.1 1.5 2.7 2.5 4.6 2.9Zm2.2 0c.5-3.8 1.3-10 1.8-13.2.2-1.2 1.4-1.7 2.4-.8 2 1.7 3.4 4 3.9 6.6.5 2.5-.1 4.9-1.6 7-1.1 1.5-2.7 2.5-4.6 2.9ZM8.1 21.3c2.8.8 5.4.3 7.9-1.5-3.4-.8-7.5-1.8-10.7-2.5-1.2-.3-2.1.7-1.7 1.9.8 2.3 2.3 4.2 4.5 5.5 2.1 1.3 4.4 1.6 6.8.9 1.8-.5 3.2-1.7 4.2-3.4Zm15.8 0c-2.8.8-5.4.3-7.9-1.5 3.4-.8 7.5-1.8 10.7-2.5 1.2-.3 2.1.7 1.7 1.9-.8 2.3-2.3 4.2-4.5 5.5-2.1 1.3-4.4 1.6-6.8.9-1.8-.5-3.2-1.7-4.2-3.4Z"
-          />
+        <svg viewBox="0 0 24 24" aria-hidden="true" hidden>
+          <path fill="#EF4444" d={siHuawei.path} />
         </svg>
       </span>
-    );
-  }
-
-  if (brand === 'nenasala') {
-    return (
-      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
-        <path
-          d="M16 3 26 7v7c0 7-4.2 11.7-10 15-5.8-3.3-10-8-10-15V7l10-4Z"
-          stroke="#c96d55"
-          strokeWidth="1.8"
-          strokeLinejoin="round"
-        />
-        <circle cx="16" cy="12" r="2" fill="#e2a36a" />
-        <circle cx="10.5" cy="20" r="1.7" fill="#e2a36a" />
-        <circle cx="21.5" cy="20" r="1.7" fill="#e2a36a" />
-        <path
-          d="M16 14v2m0 0-5.5 2.5M16 16l5.5 2.5"
-          stroke="#e2a36a"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-        />
-      </svg>
     );
   }
 
@@ -828,7 +813,7 @@ function App() {
     const finishLoading = async () => {
       await document.fonts.ready;
 
-      const remaining = Math.max(0, 900 - (Date.now() - startedAt));
+      const remaining = Math.max(0, 1800 - (Date.now() - startedAt));
       finishTimer = window.setTimeout(() => {
         window.clearInterval(progressTimer);
         setLoadingProgress(100);
@@ -888,11 +873,11 @@ function App() {
           }
         });
       },
-      { threshold: 0.12, rootMargin: '0px 0px -24px 0px' },
+      { threshold: 0.08, rootMargin: '0px 0px -32px 0px' },
     );
 
     revealElements.forEach((element, index) => {
-      element.style.setProperty('--reveal-delay', `${(index % 5) * 70}ms`);
+      element.style.setProperty('--reveal-delay', `${(index % 4) * 55}ms`);
       observer.observe(element);
     });
 
@@ -1036,11 +1021,9 @@ function App() {
             <a className="button button-primary" href="#projects">
               View My Work <span aria-hidden="true">→</span>
             </a>
-            <a className="button button-secondary" href="#credentials">
-              View Credentials
-              <svg viewBox="0 0 16 16" aria-hidden="true">
-                <path d="M3.5 8h9m0 0-3.2-3.2M12.5 8l-3.2 3.2" />
-              </svg>
+            <a className="button button-secondary" href="/cv.pdf" download>
+              Download CV
+              <Download aria-hidden="true" />
             </a>
           </div>
 
@@ -1081,13 +1064,6 @@ function App() {
                 onError={() => setPortraitFailed(true)}
               />
             )}
-          </div>
-          <div className="status-card">
-            <span className="status-dot" aria-hidden="true" />
-            <div>
-              <p className="status-title">Open to network roles</p>
-              <p className="status-subtitle">Let&apos;s connect and build.</p>
-            </div>
           </div>
         </div>
       </section>
@@ -1299,7 +1275,10 @@ function App() {
                 />
               ))}
             </div>
-            <h3 className="credential-subheading">Course Certificates</h3>
+          </section>
+
+          <section className="credential-column" aria-labelledby="course-certificates-title">
+            <h3 id="course-certificates-title">Course Certificates</h3>
             <div className="credential-list">
               {courseCertificates.map((credential) => (
                 <CredentialEntry
@@ -1310,7 +1289,10 @@ function App() {
             </div>
           </section>
 
-          <section className="credential-column" aria-labelledby="education-title">
+          <section
+            className="credential-column credential-column--education"
+            aria-labelledby="education-title"
+          >
             <h3 id="education-title">Formal Higher Education &amp; Diplomas</h3>
             <div className="credential-list">
               {diplomas.map((diploma) => (
