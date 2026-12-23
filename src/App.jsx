@@ -5,6 +5,7 @@ import {
   ExternalLink,
   Mail,
   MapPin,
+  Menu,
   Send,
   Terminal,
   Trophy,
@@ -795,6 +796,7 @@ function App() {
   const [portraitFailed, setPortraitFailed] = useState(false);
   const [aboutPortraitFailed, setAboutPortraitFailed] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isPageLoading, setIsPageLoading] = useState(true);
   const [loadingProgress, setLoadingProgress] = useState(0);
 
@@ -987,17 +989,37 @@ function App() {
           </span>
         </a>
 
-        <nav className="main-nav" aria-label="Main navigation">
+        <button
+          className="mobile-menu-toggle"
+          type="button"
+          aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={isMobileMenuOpen}
+          aria-controls="main-navigation"
+          onClick={() => setIsMobileMenuOpen((isOpen) => !isOpen)}
+        >
+          {isMobileMenuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+        </button>
+
+        <nav
+          className={`main-nav${isMobileMenuOpen ? ' main-nav--open' : ''}`}
+          id="main-navigation"
+          aria-label="Main navigation"
+        >
           {navItems.map((item) => (
             <a
               className={item === 'Home' ? 'nav-link active' : 'nav-link'}
               href={item === 'Home' ? '#home' : `#${item.toLowerCase()}`}
               key={item}
+              onClick={() => setIsMobileMenuOpen(false)}
             >
               {item}
             </a>
           ))}
-          <a className="talk-link" href="#contact">
+          <a
+            className="talk-link"
+            href="#contact"
+            onClick={() => setIsMobileMenuOpen(false)}
+          >
             Let&apos;s Talk
           </a>
         </nav>
