@@ -572,7 +572,15 @@ const credentialLogoAssets = {
 
 function CredentialLogo({ brand }) {
   if (credentialLogoAssets[brand]) {
-    return <img src={credentialLogoAssets[brand]} alt="" aria-hidden="true" />;
+    return (
+      <img
+        src={credentialLogoAssets[brand]}
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        decoding="async"
+      />
+    );
   }
 
   if (brand === 'microsoft') {
@@ -593,6 +601,8 @@ function CredentialLogo({ brand }) {
           src="https://cdn.simpleicons.org/huawei/EF4444"
           alt=""
           aria-hidden="true"
+          loading="lazy"
+          decoding="async"
           onError={(event) => {
             event.currentTarget.hidden = true;
             event.currentTarget.nextElementSibling?.removeAttribute('hidden');
@@ -682,7 +692,7 @@ function CredentialEntry({ credential }) {
 
 function ToolchainLogo({ tool }) {
   if (tool.src) {
-    return <img src={tool.src} alt="" />;
+    return <img src={tool.src} alt="" loading="lazy" decoding="async" />;
   }
 
   if (tool.icon) {
@@ -718,7 +728,13 @@ function ProjectModal({ project, onClose }) {
         >
           <X aria-hidden="true" />
         </button>
-        <img className="project-modal-image" src={project.image} alt="" />
+        <img
+          className="project-modal-image"
+          src={project.image}
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
         <div className="project-modal-content">
           <p className="project-category">{project.category}</p>
           <h2 id="project-modal-title">{project.title}</h2>
@@ -792,12 +808,8 @@ function LinkedInMark() {
   );
 }
 
-function App() {
-  const [portraitFailed, setPortraitFailed] = useState(false);
-  const [aboutPortraitFailed, setAboutPortraitFailed] = useState(false);
-  const [selectedProject, setSelectedProject] = useState(null);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isPageLoading, setIsPageLoading] = useState(true);
+function NetworkLoader() {
+  const [isLoading, setIsLoading] = useState(true);
   const [loadingProgress, setLoadingProgress] = useState(0);
 
   useEffect(() => {
@@ -819,7 +831,7 @@ function App() {
       finishTimer = window.setTimeout(() => {
         window.clearInterval(progressTimer);
         setLoadingProgress(100);
-        hideTimer = window.setTimeout(() => setIsPageLoading(false), 320);
+        hideTimer = window.setTimeout(() => setIsLoading(false), 320);
       }, remaining);
     };
 
@@ -837,6 +849,49 @@ function App() {
       if (loadListener) window.removeEventListener('load', loadListener);
     };
   }, []);
+
+  return (
+    <div
+      className={`network-loader${isLoading ? '' : ' network-loader--exit'}`}
+      role="status"
+      aria-live="polite"
+      aria-label={`Loading portfolio: ${loadingProgress}%`}
+      aria-hidden={!isLoading}
+    >
+      <div className="network-loader-content">
+        <div className="network-loader-visual" aria-hidden="true">
+          <span className="network-loader-ring" />
+          <svg viewBox="0 0 120 120">
+            <path d="M25 35 59 20l36 19-9 43-34 18-31-26 4-39Z" />
+            <path d="m25 35 27 39 34 8m9-43L52 74l-31 0m38-54-7 54 43-35" />
+            <circle cx="25" cy="35" r="4" />
+            <circle cx="59" cy="20" r="4" />
+            <circle cx="95" cy="39" r="4" />
+            <circle cx="86" cy="82" r="4" />
+            <circle cx="52" cy="100" r="4" />
+            <circle cx="21" cy="74" r="4" />
+            <circle className="network-loader-center" cx="52" cy="74" r="6" />
+          </svg>
+        </div>
+        <p className="network-loader-kicker">S.MALSHAN <span>/</span> NETWORK ENGINEER</p>
+        <h2>Building your connection</h2>
+        <div className="network-loader-progress" aria-hidden="true">
+          <span style={{ transform: `scaleX(${loadingProgress / 100})` }} />
+        </div>
+        <div className="network-loader-status">
+          <span>INITIALIZING NETWORK</span>
+          <strong>{loadingProgress}%</strong>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function App() {
+  const [portraitFailed, setPortraitFailed] = useState(false);
+  const [aboutPortraitFailed, setAboutPortraitFailed] = useState(false);
+  const [selectedProject, setSelectedProject] = useState(null);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     if (!selectedProject) return undefined;
@@ -875,7 +930,7 @@ function App() {
           }
         });
       },
-      { threshold: 0.08, rootMargin: '0px 0px -32px 0px' },
+      { threshold: 0.01, rootMargin: '0px' },
     );
 
     revealElements.forEach((element, index) => {
@@ -907,39 +962,7 @@ function App() {
         event.currentTarget.style.setProperty('--pointer-opacity', '0')
       }
     >
-      <div
-        className={`network-loader${isPageLoading ? '' : ' network-loader--exit'}`}
-        role="status"
-        aria-live="polite"
-        aria-label={`Loading portfolio: ${loadingProgress}%`}
-        aria-hidden={!isPageLoading}
-      >
-        <div className="network-loader-content">
-          <div className="network-loader-visual" aria-hidden="true">
-            <span className="network-loader-ring" />
-            <svg viewBox="0 0 120 120">
-              <path d="M25 35 59 20l36 19-9 43-34 18-31-26 4-39Z" />
-              <path d="m25 35 27 39 34 8m9-43L52 74l-31 0m38-54-7 54 43-35" />
-              <circle cx="25" cy="35" r="4" />
-              <circle cx="59" cy="20" r="4" />
-              <circle cx="95" cy="39" r="4" />
-              <circle cx="86" cy="82" r="4" />
-              <circle cx="52" cy="100" r="4" />
-              <circle cx="21" cy="74" r="4" />
-              <circle className="network-loader-center" cx="52" cy="74" r="6" />
-            </svg>
-          </div>
-          <p className="network-loader-kicker">S.MALSHAN <span>/</span> NETWORK ENGINEER</p>
-          <h2>Building your connection</h2>
-          <div className="network-loader-progress" aria-hidden="true">
-            <span style={{ width: `${loadingProgress}%` }} />
-          </div>
-          <div className="network-loader-status">
-            <span>INITIALIZING NETWORK</span>
-            <strong>{loadingProgress}%</strong>
-          </div>
-        </div>
-      </div>
+      <NetworkLoader />
       <div className="ambient-glow" aria-hidden="true" />
       <svg
         className="network-backdrop"
@@ -1083,6 +1106,8 @@ function App() {
               <img
                 src="/images/sayuru1-cutout.png"
                 alt="Portrait of Sayuru"
+                loading="eager"
+                decoding="async"
                 onError={() => setPortraitFailed(true)}
               />
             )}
@@ -1101,6 +1126,8 @@ function App() {
               <img
                 src="/images/sayuru1-cutout.png"
                 alt="K.K. Sayuru Malshan"
+                loading="lazy"
+                decoding="async"
                 onError={() => setAboutPortraitFailed(true)}
               />
             )}
@@ -1226,7 +1253,7 @@ function App() {
                 onClick={() => setSelectedProject(project)}
               >
                 <div className="project-preview">
-                  <img src={project.image} alt="" />
+                  <img src={project.image} alt="" loading="lazy" decoding="async" />
                   <span className="project-category">{project.category}</span>
                 </div>
                 <div className="project-card-content">
