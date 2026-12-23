@@ -1493,8 +1493,8 @@ a {
 
 .credentials-columns {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
 }
 
 .credential-column {
@@ -1512,6 +1512,14 @@ a {
 .credential-list {
   display: grid;
   gap: 8px;
+}
+
+.credential-subheading {
+  margin: 18px 0 10px;
+  color: #dce7f8;
+  font-family: 'Manrope', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
 }
 
 .credential-entry {
@@ -1535,8 +1543,9 @@ a {
 
 .credential-logo {
   display: flex;
-  width: 48px;
-  min-width: 48px;
+  flex: 0 0 40px;
+  width: 40px;
+  min-width: 40px;
   height: 40px;
   flex-direction: column;
   align-items: center;
@@ -1547,21 +1556,46 @@ a {
 
 .credential-logo img {
   display: block;
-  max-width: 48px;
-  max-height: 40px;
+  max-width: 36px;
+  max-height: 36px;
   object-fit: contain;
 }
 
 .credential-logo svg {
   display: grid;
   place-items: center;
-  width: 31px;
-  height: 31px;
+  width: 30px;
+  height: 30px;
+}
+
+.credential-logo-huawei .huawei-logo {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+}
+
+.huawei-logo img,
+.huawei-logo svg {
+  display: block;
+  width: 27px;
+  height: 27px;
+  object-fit: contain;
+}
+
+.credential-logo-nenasala {
+  border-color: rgba(194, 112, 82, 0.32);
+  background: rgba(58, 31, 31, 0.22);
+}
+
+.credential-logo-nenasala svg {
+  width: 29px;
+  height: 29px;
 }
 
 .credential-logo-aviatrix img {
-  width: 36px;
-  height: 36px;
+  width: 32px;
+  height: 32px;
 }
 
 .credential-logo-microsoft svg {
@@ -1609,15 +1643,12 @@ a {
   height: 30px;
 }
 
-.credential-logo-moratuwa {
-  width: 44px;
-  min-width: 44px;
-  height: 44px;
-}
-
 .credential-logo-moratuwa img {
-  max-width: 44px;
-  max-height: 44px;
+  width: 36px;
+  max-width: 36px;
+  height: 36px;
+  max-height: 36px;
+  object-fit: contain;
 }
 
 .credential-entry-content {

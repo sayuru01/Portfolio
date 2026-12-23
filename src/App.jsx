@@ -295,7 +295,7 @@ const projects = [
       'Cisco Packet Tracer / VLANs / Extended ACL / SSHv2 / DHCP / PortFast / Router-on-a-Stick',
     accent: '#a177ff',
     category: 'Coffee Shop / Small Business',
-    repo: null,
+    repo: 'https://github.com/sayuru01/Cisco-Small-Business-Network-Design',
     image: '/images/cofeeaahop.png',
     description:
       'Designed and deployed a complete, secure network infrastructure for a commercial coffee shop in Cisco Packet Tracer. Segregated Management (VLAN 10), POS (VLAN 20), Guest Wi-Fi (VLAN 30), and Switch Management (VLAN 99) using Router-on-a-Stick routing, centralized DHCP, Spanning-Tree PortFast, Extended ACLs to isolate guest Wi-Fi traffic, and encrypted SSHv2 remote management.',
@@ -307,7 +307,7 @@ const projects = [
       'Standard ACL / NAT Overload (PAT) / VLAN 50 / Network Security / Cisco 2911',
     accent: '#5c9dff',
     category: 'Enterprise / Security',
-    repo: null,
+    repo: 'https://github.com/sayuru01/Cisco-Corporate-Network-Part2-Security-NAT',
     image: '/images/multivlan%206.png',
     description:
       'Upgraded a multi-department corporate network into an internet-ready enterprise environment. Isolated shared resources in a dedicated Server Room (VLAN 50 - 192.168.50.0/24), implemented Standard ACLs (access-list 10) to restrict Sales (VLAN 40) from accessing sensitive Finance (VLAN 20) servers, and configured NAT Overload (PAT) for external WAN internet translation.',
@@ -319,7 +319,7 @@ const projects = [
       'VLANs / 802.1Q Trunking / Inter-VLAN Routing / DHCP Server / CCNA',
     accent: '#54d4e5',
     category: 'Enterprise / VLANs & DHCP',
-    repo: null,
+    repo: 'https://github.com/sayuru01/Cisco-Corporate-Network-Part1-VLAN-DHCP',
     image: '/images/multi%20vlan5.png',
     description:
       'Designed a two-tier enterprise switching and routing architecture connecting HR (VLAN 10), Finance (VLAN 20), IT (VLAN 30), and Sales (VLAN 40). Configured 802.1Q trunking across core and access switches, Router-on-a-Stick sub-interfaces, and automated router-based DHCP pools with static IP exclusions.',
@@ -330,7 +330,7 @@ const projects = [
     stack: 'OSPF / Dynamic Routing / WAN Serial / Load Balancing / Full-Mesh',
     accent: '#a78bfa',
     category: 'Routing / OSPF',
-    repo: null,
+    repo: 'https://github.com/sayuru01/Cisco-Packet-Tracer-OSPF-Routing-',
     image: '/images/ospf.png',
     description:
       'Engineered a fault-tolerant, triangular full-mesh three-router WAN topology using single-area OSPF (Area 0). Configured inverse wildcard masks, Serial DCE/DTE clock synchronization, and cost-based dynamic path selection to ensure rapid network convergence and equal-cost load balancing across three distinct LAN segments.',
@@ -341,7 +341,7 @@ const projects = [
     stack: 'EIGRP / Cisco 2811 / Dynamic Routing / Subnetting',
     accent: '#48d7c6',
     category: 'Routing / Branch WAN',
-    repo: null,
+    repo: 'https://github.com/sayuru01/Cisco-Packet-Tracer-EIGRP-Routing',
     image: '/images/eigrp.png',
     description:
       'Built a dual-branch enterprise network connecting a Branch Office (192.168.1.0/24) and a Main Server Hub (192.168.2.0/24) via Cisco 2811 routers using EIGRP (AS 1). Established dynamic neighbor adjacencies, rapid route convergence, and seamless end-to-end communication between client workstations and enterprise servers.',
@@ -352,10 +352,21 @@ const projects = [
     stack: 'Static Routing / DHCP / IPAM / WAN Serial / Subnetting',
     accent: '#63b8ff',
     category: 'Routing / Static WAN & DHCP',
-    repo: 'https://github.com/sayuru01/Cisco-Packet-Tracer-DHCP-Routing',
-    image: '/images/lab%201.png',
+    repo: 'https://github.com/sayuru01/Cisco-Packet-Tracer-Static-Routing',
+    image: '/images/1.png',
     description:
       'Configured a multi-branch network connecting regional offices (Colombo, Kandy, and Badulla) over /30 Serial WAN links using manual ip route tables and HWIC-2T modules. Implemented router-based DHCP pools with IP address exclusions (.1 - .99) to reserve static addresses for network infrastructure.',
+    commands: [],
+  },
+  {
+    title: 'Multi-Branch Network Design: Static Routing & DHCP',
+    stack: 'DHCP Server / Static Routing / IPAM / WAN Serial / Cisco Packet Tracer',
+    accent: '#55d6c2',
+    category: 'Routing / Static WAN & DHCP',
+    repo: 'https://github.com/sayuru01/Cisco-Packet-Tracer-DHCP-Routing',
+    image: '/images/dhcp.png',
+    description:
+      'Designed a dual-branch network connecting Colombo and Kandy offices over a /30 Serial link. Implemented inter-branch Static Routing alongside router-based DHCP pools (ip dhcp pool web) and IP address exclusions (.1 - .99) to automate client IP allocation.',
     commands: [],
   },
 ];
@@ -366,35 +377,97 @@ const certifications = [
     issuer: 'Microsoft Corporation',
     detail: 'Credential ID: 1249-5473',
     brand: 'microsoft',
-    credentialUrl: 'https://learn.microsoft.com/en-us/credentials/certifications/azure-fundamentals/',
+    credentialUrl:
+      'https://www.credly.com/badges/7e2ecca2-3135-4fa1-847b-7b3f027204e2/public_url',
   },
   {
     title: 'Aviatrix Certified Engineer – Multicloud Network Associate (ACE)',
     issuer: 'Aviatrix, Inc.',
     detail: 'ACE ID: 2025-30366 · Valid Through: 2028',
     brand: 'aviatrix',
-    credentialUrl: 'https://ace.aviatrix.com/',
+    credentialUrl:
+      'https://www.credly.com/badges/eee6cef3-a0ab-45cc-b159-9def7ddfb075/public_url',
   },
   {
     title: 'Cisco Networking Academy – CyberOps Associate',
     issuer: 'Cisco Networking Academy',
     detail: 'Verified Course Completion Badge',
     brand: 'cisco',
-    credentialUrl: 'https://www.netacad.com/trainings/cyberops-associate',
+    credentialUrl:
+      'https://www.credly.com/badges/efcefe36-3ff5-442c-bc65-9e9c8bfd8257/public_url',
   },
   {
     title: 'Cisco Networking Academy – Junior Cybersecurity Analyst',
     issuer: 'Cisco Networking Academy',
     detail: 'Career Path Exam Credential',
     brand: 'cisco',
-    credentialUrl: 'https://www.netacad.com/career-paths/cybersecurity',
+    credentialUrl:
+      'https://www.credly.com/badges/8a9a9953-9671-42f9-aac1-1602c8bfc573/public_url',
   },
+  {
+    title: 'Cisco Networking Academy – Introduction to Cybersecurity',
+    issuer: 'Cisco Networking Academy',
+    detail: 'Verified Digital Badge',
+    brand: 'cisco',
+    credentialUrl:
+      'https://www.credly.com/badges/f00d8d4b-0227-4f3e-8031-12e9be84ecf6/public_url',
+  },
+  {
+    title: 'Cisco Networking Academy – Digital Awareness',
+    issuer: 'Cisco Networking Academy',
+    detail: 'Verified Digital Badge',
+    brand: 'cisco',
+    credentialUrl:
+      'https://www.credly.com/badges/4452ea3d-65a3-4b6c-b252-51636594274d/public_url',
+  },
+  {
+    title: '[DL-00-A01] Digital Awareness',
+    issuer: 'Open Education and Development Group',
+    detail: 'Verified Digital Badge',
+    brand: 'open-education',
+    credentialUrl:
+      'https://www.credly.com/badges/33cb2679-1c52-43f7-8c8d-7acaa2a3ca39/public_url',
+  },
+];
+
+const courseCertificates = [
   {
     title: 'Python for Beginners',
     issuer: 'Center for Open and Distance Learning (CODL), University of Moratuwa',
     detail: 'Verified course credential',
     brand: 'moratuwa',
-    credentialUrl: 'https://open.uom.lk/lms/course/info.php?id=15',
+    credentialUrl:
+      'https://open.uom.lk/lms/mod/customcert/verify_certificate.php?code=QzLDadAvAG&qrcode=1',
+  },
+  {
+    title: 'Web Design for Beginners',
+    issuer: 'Center for Open and Distance Learning (CODL), University of Moratuwa',
+    detail: 'Verified course credential',
+    brand: 'moratuwa',
+    credentialUrl:
+      'https://open.uom.lk/lms/mod/customcert/verify_certificate.php?code=TjEGpsWR9F&qrcode=1',
+  },
+  {
+    title: 'Front-End Web Development',
+    issuer: 'Center for Open and Distance Learning (CODL), University of Moratuwa',
+    detail: 'Verified course credential',
+    brand: 'moratuwa',
+    credentialUrl:
+      'https://open.uom.lk/lms/mod/customcert/verify_certificate.php?code=0EoNJ2cpa6&qrcode=1',
+  },
+  {
+    title: 'HCIA-5G Course Certificate',
+    issuer: 'Huawei Talent Online',
+    detail: 'Course assessment completion',
+    brand: 'huawei',
+    credentialUrl: '/certificates/huawei-hcia-5g.png',
+  },
+  {
+    title: 'Cyber Security & Ethical Hacking Course',
+    issuer: 'Nenasala Peradeniya',
+    detail: 'Certificate of Completion',
+    brand: 'nenasala',
+    credentialUrl: '/certificates/nenasala-cyber-security.png',
   },
 ];
 
@@ -502,6 +575,70 @@ function CredentialLogo({ brand }) {
     );
   }
 
+  if (brand === 'huawei') {
+    return (
+      <span className="huawei-logo">
+        <img
+          src="https://cdn.simpleicons.org/huawei/EF4444"
+          alt=""
+          aria-hidden="true"
+          onError={(event) => {
+            event.currentTarget.hidden = true;
+            event.currentTarget.nextElementSibling?.removeAttribute('hidden');
+          }}
+        />
+        <svg viewBox="0 0 32 32" aria-hidden="true" hidden>
+          <path
+            fill="#ef4444"
+            d="M15.9 17.1c-2.1-3.1-5.8-8.5-8-11.2-.8-1-2.1-.7-2.5.5-.8 2.5-.8 5.2.2 7.7.9 2.4 2.6 4.1 5 5.1 1.7.7 3.5.6 5.3-.1Zm.2 0c2.1-3.1 5.8-8.5 8-11.2.8-1 2.1-.7 2.5.5.8 2.5.8 5.2-.2 7.7-.9 2.4-2.6 4.1-5 5.1-1.7.7-3.5.6-5.3-.1Zm-1.2-.8c-.5-3.8-1.3-10-1.8-13.2-.2-1.2-1.4-1.7-2.4-.8-2 1.7-3.4 4-3.9 6.6-.5 2.5.1 4.9 1.6 7 1.1 1.5 2.7 2.5 4.6 2.9Zm2.2 0c.5-3.8 1.3-10 1.8-13.2.2-1.2 1.4-1.7 2.4-.8 2 1.7 3.4 4 3.9 6.6.5 2.5-.1 4.9-1.6 7-1.1 1.5-2.7 2.5-4.6 2.9ZM8.1 21.3c2.8.8 5.4.3 7.9-1.5-3.4-.8-7.5-1.8-10.7-2.5-1.2-.3-2.1.7-1.7 1.9.8 2.3 2.3 4.2 4.5 5.5 2.1 1.3 4.4 1.6 6.8.9 1.8-.5 3.2-1.7 4.2-3.4Zm15.8 0c-2.8.8-5.4.3-7.9-1.5 3.4-.8 7.5-1.8 10.7-2.5 1.2-.3 2.1.7 1.7 1.9-.8 2.3-2.3 4.2-4.5 5.5-2.1 1.3-4.4 1.6-6.8.9-1.8-.5-3.2-1.7-4.2-3.4Z"
+          />
+        </svg>
+      </span>
+    );
+  }
+
+  if (brand === 'nenasala') {
+    return (
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path
+          d="M16 3 26 7v7c0 7-4.2 11.7-10 15-5.8-3.3-10-8-10-15V7l10-4Z"
+          stroke="#c96d55"
+          strokeWidth="1.8"
+          strokeLinejoin="round"
+        />
+        <circle cx="16" cy="12" r="2" fill="#e2a36a" />
+        <circle cx="10.5" cy="20" r="1.7" fill="#e2a36a" />
+        <circle cx="21.5" cy="20" r="1.7" fill="#e2a36a" />
+        <path
+          d="M16 14v2m0 0-5.5 2.5M16 16l5.5 2.5"
+          stroke="#e2a36a"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+        />
+      </svg>
+    );
+  }
+
+  if (brand === 'open-education') {
+    return (
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path
+          d="m16 3 12 7-12 7L4 10l12-7Z"
+          stroke="#62d1e8"
+          strokeWidth="1.6"
+          strokeLinejoin="round"
+        />
+        <path
+          d="m8 12.4 8 4.7 8-4.7M8 17l8 4.7 8-4.7M8 21.6l8 4.7 8-4.7"
+          stroke="#9d9cff"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    );
+  }
+
   if (brand === 'cisco') {
     return (
       <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -527,6 +664,34 @@ function CredentialLogo({ brand }) {
   }
 
   return null;
+}
+
+function CredentialEntry({ credential }) {
+  return (
+    <article className="credential-entry" data-reveal>
+      <div className={`credential-logo credential-logo-${credential.brand}`}>
+        <CredentialLogo brand={credential.brand} />
+      </div>
+      <div className="credential-entry-content">
+        <h4>{credential.title}</h4>
+        <p className="credential-provider">
+          Issuer: {credential.issuer}
+          <span aria-hidden="true"> · </span>
+          {credential.detail}
+        </p>
+        <a
+          className="credential-link"
+          href={credential.credentialUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`See ${credential.title} credentials (opens in a new tab)`}
+        >
+          See Credentials
+          <ExternalLink aria-hidden="true" />
+        </a>
+      </div>
+    </article>
+  );
 }
 
 function ToolchainLogo({ tool }) {
@@ -1127,34 +1292,20 @@ function App() {
           <section className="credential-column" aria-labelledby="certifications-title">
             <h3 id="certifications-title">Industry Certifications (Digital Badges)</h3>
             <div className="credential-list">
-              {certifications.map((certification) => (
-                <article
-                  className="credential-entry"
-                  key={certification.title}
-                  data-reveal
-                >
-                  <div className={`credential-logo credential-logo-${certification.brand}`}>
-                    <CredentialLogo brand={certification.brand} />
-                  </div>
-                  <div className="credential-entry-content">
-                    <h4>{certification.title}</h4>
-                    <p className="credential-provider">
-                      Issuer: {certification.issuer}
-                      <span aria-hidden="true"> · </span>
-                      {certification.detail}
-                    </p>
-                    <a
-                      className="credential-link"
-                      href={certification.credentialUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={`See ${certification.title} credential information at ${certification.issuer} (opens in a new tab)`}
-                    >
-                      See Credentials
-                      <ExternalLink aria-hidden="true" />
-                    </a>
-                  </div>
-                </article>
+              {certifications.map((credential) => (
+                <CredentialEntry
+                  credential={credential}
+                  key={credential.title}
+                />
+              ))}
+            </div>
+            <h3 className="credential-subheading">Course Certificates</h3>
+            <div className="credential-list">
+              {courseCertificates.map((credential) => (
+                <CredentialEntry
+                  credential={credential}
+                  key={credential.title}
+                />
               ))}
             </div>
           </section>
