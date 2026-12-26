@@ -1052,7 +1052,7 @@ function App() {
         <div className="hero-copy">
           <p className="eyebrow">Hi, I&apos;m</p>
           <h1>
-            <span className="hero-name">Sayuru Malshan</span>
+            <span className="hero-name">Sayuru Malshan</span><span className="sr-only"> Network Engineer</span>
           </h1>
           <p className="role-title">Aspiring Network Engineer</p>
           <p className="hero-bio">
@@ -1105,7 +1105,7 @@ function App() {
             ) : (
               <img
                 src="/images/sayuru1-cutout.png"
-                alt="Portrait of Sayuru"
+                alt="K.K. Sayuru Malshan - Network Engineer"
                 loading="eager"
                 decoding="async"
                 onError={() => setPortraitFailed(true)}
